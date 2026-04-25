@@ -1,0 +1,31 @@
+services:
+  - type: web
+    name: webvulnscan-api
+    runtime: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: ./backend
+    envVars:
+      - key: DATABASE_URL
+        scope: run
+        value: ${DATABASE_URL}
+      - key: JWT_SECRET
+        scope: run
+        value: ${JWT_SECRET}
+      - key: ENVIRONMENT
+        scope: run
+        value: production
+      - key: CORS_ORIGINS
+        scope: run
+        value: https://webvulnscan-web.onrender.com
+      - key: LOG_LEVEL
+        scope: run
+        value: info
+    startCommand: gunicorn app.main:app --workers 4 --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:8000
+    healthCheckPath: /api/health
+    buildPlan: free
+
+  - type: static_site
+    name: webvulnscan-web
+    buildCommand: ""
+    staticPublishPath: ./
+    buildPlan: free

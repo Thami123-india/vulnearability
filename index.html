@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Home - ZeroThreat</title>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/styles.css">
+<style>
+  .hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4rem;
+    padding: 4rem 2rem;
+    min-height: 90vh;
+    position: relative;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .hero-content {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .hero-visual {
+    flex: 0 0 auto;
+    width: 350px;
+    height: 350px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .shield-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .shield-main {
+    width: 240px;
+    height: 280px;
+    background: linear-gradient(135deg, #ff4757, #ff6348);
+    clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 20px 60px rgba(255, 71, 87, 0.3);
+    animation: shieldPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes shieldPulse {
+    0%, 100% { box-shadow: 0 20px 60px rgba(255, 71, 87, 0.3); transform: scale(1); }
+    50% { box-shadow: 0 30px 80px rgba(255, 71, 87, 0.5); transform: scale(1.05); }
+  }
+
+  .lock-scanner {
+    flex: 1;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+  }
+
+  .lock-scanner:hover {
+    transform: scale(1.05);
+  }
+
+  .lock-container {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .lock-main {
+    width: 120px;
+    height: 140px;
+    background: linear-gradient(135deg, #00d4ff, #00a8cc);
+    border-radius: 20px 20px 8px 8px;
+    position: relative;
+    box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+    animation: lockPulse 2s ease-in-out infinite;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+  }
+
+  .lock-shackle {
+    position: absolute;
+    width: 80px;
+    height: 90px;
+    border: 3px solid #00d4ff;
+    border-radius: 50px 50px 0 0;
+    border-bottom: none;
+    top: -40px;
+    left: 20px;
+    animation: shackleSway 2s ease-in-out infinite;
+    box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+  }
+
+  .lock-keyhole {
+    width: 24px;
+    height: 24px;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.4), rgba(0,0,0,0.3));
+    border-radius: 50%;
+    position: relative;
+  }
+
+  .lock-keyhole::before {
+    content: '';
+    position: absolute;
+    width: 4px;
+    height: 12px;
+    background: rgba(0, 0, 0, 0.2);
+    bottom: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 2px;
+  }
+
+  @keyframes lockPulse {
+    0%, 100% { 
+      box-shadow: 0 20px 60px rgba(0, 212, 255, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.1);
+      transform: scale(1);
+    }
+    50% { 
+      box-shadow: 0 30px 80px rgba(0, 212, 255, 0.6), inset 0 0 30px rgba(255, 255, 255, 0.2);
+      transform: scale(1.08);
+    }
+  }
+
+  @keyframes shackleSway {
+    0%, 100% { transform: rotateZ(-2deg); }
+    50% { transform: rotateZ(2deg); }
+  }
+
+  .lock-orbit {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid rgba(0, 212, 255, 0.3);
+    animation: orbitRotate 6s linear infinite;
+  }
+
+  .lock-orbit:nth-child(1) {
+    width: 200px;
+    height: 200px;
+  }
+
+  .lock-orbit:nth-child(2) {
+    width: 280px;
+    height: 280px;
+    animation: orbitRotate 8s linear infinite reverse;
+    border: 2px dashed rgba(124, 58, 237, 0.3);
+  }
+
+  @keyframes orbitRotate {
+    from { transform: rotateZ(0deg); }
+    to { transform: rotateZ(360deg); }
+  }
+
+  .lock-badge {
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: rgba(0, 212, 255, 0.1);
+    border: 2px solid rgba(0, 212, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    animation: securityPulse 2s ease-in-out infinite;
+    backdrop-filter: blur(10px);
+  }
+
+  @keyframes securityPulse {
+    0% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  .lock-badge:nth-child(3) { top: -20px; left: 50%; transform: translateX(-50%); animation-delay: 0s; }
+  .lock-badge:nth-child(4) { top: 40px; left: -30px; animation-delay: 0.6s; }
+  .lock-badge:nth-child(5) { top: 40px; right: -30px; animation-delay: 1.2s; }
+
+  .feat-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .feat-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent);
+  }
+
+  @media (max-width: 1024px) {
+    .hero {
+      flex-direction: column;
+      gap: 2rem;
+      min-height: auto;
+    }
+    .lock-container {
+      width: 280px;
+      height: 280px;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .hero-visual {
+      display: none;
+    }
+    .lock-scanner {
+      display: none;
+    }
+    .hero {
+      padding: 2rem 1rem;
+    }
+  }
+
+  #featureModal {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  #featureModal > div {
+    animation: slideUp 0.3s ease-in-out;
+  }
+
+  @keyframes slideUp {
+    from { 
+      transform: translateY(20px);
+      opacity: 0;
+    }
+    to {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  }
+</style>
+</head>
+<body>
+<nav>
+  <div class="nav-logo" onclick="location.href='index.html'">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><polygon points="14,2 26,8 26,20 14,26 2,20 2,8" fill="none" stroke="#00d4ff" stroke-width="2"/><polygon points="14,7 21,11 21,17 14,21 7,17 7,11" fill="#00d4ff22" stroke="#7c3aed" stroke-width="1.5"/><circle cx="14" cy="14" r="3" fill="#00d4ff"/></svg>
+    <span>Zero<span>Threat</span></span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="location.href='index.html'">Home</button>
+    <button class="nav-link" onclick="location.href='pages/reports.html'">Reports</button>
+    <button class="nav-link" onclick="location.href='pages/history.html'">History</button>
+    <button class="nav-link" onclick="location.href='pages/dashboard.html'">Dashboard</button>
+    <button class="nav-link" onclick="location.href='pages/settings.html'">Settings</button>
+    <button class="nav-link" onclick="location.href='pages/contact.html'">Contact</button>
+  </div>
+  <div class="nav-right">
+    <span style="font-size:12px;color:var(--muted);" id="nav-user"></span>
+    <button class="btn btn-outline" onclick="location.href='pages/login.html'" id="login-btn">Login</button>
+    <button class="btn btn-primary" onclick="location.href='pages/reports.html'">View Reports</button>
+  </div>
+</nav>
+
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-grid"></div>
+    
+    <div class="hero-content">
+      <h1>Detect Threats<br>Before They Strike<br><span class="zt">Zero Threat.</span></h1>
+      <p>Enterprise-grade web application vulnerability scanner with AI-powered detection, CVSS scoring, and automated remediation reports.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" onclick="location.href='pages/login.html'" style="padding:12px 28px;font-size:15px;">Get Started Free</button>
+        <button class="btn btn-outline" onclick="location.href='pages/scanner.html'" style="padding:12px 28px;font-size:15px;">Launch Scanner</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><div class="hstat-num">90%+</div><div class="hstat-label">Detection Rate</div></div>
+        <div class="hstat"><div class="hstat-num">&lt;5%</div><div class="hstat-label">False Positives</div></div>
+        <div class="hstat"><div class="hstat-num">500</div><div class="hstat-label">Pages / 15 min</div></div>
+        <div class="hstat"><div class="hstat-num">CVSS 3.1</div><div class="hstat-label">Risk Scoring</div></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" onclick="location.href='pages/scanner.html'" style="cursor:pointer;">
+      <div class="lock-container">
+        <div class="lock-orbit"></div>
+        <div class="lock-orbit"></div>
+        <div class="lock-main">
+          <div class="lock-shackle"></div>
+          <div class="lock-keyhole"></div>
+        </div>
+        <div class="lock-badge">🔐</div>
+        <div class="lock-badge">✓</div>
+        <div class="lock-badge">⚡</div>
+      </div>
+    </div>
+  </div>
+
+  <div style="text-align:center;padding:3rem 2rem 1rem;">
+    <h2 style="font-size:1.6rem;font-weight:700;">Full-Spectrum Security Coverage</h2>
+    <p style="color:var(--muted);margin-top:.5rem;">Click any feature to explore it</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card" onclick="showFeatureModal('scan')">
+      <div class="feat-icon" style="background:#00d4ff15;">🔍</div>
+      <h3>Active Vulnerability Scanning</h3>
+      <p>SQLi, XSS, SSRF, IDOR, and missing security headers — detected with intelligent payload testing.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureModal('fingerprint')">
+      <div class="feat-icon" style="background:#7c3aed15;">🔬</div>
+      <h3>Passive Fingerprinting</h3>
+      <p>Identify web servers, frameworks, CMS, and library versions without triggering alerts.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureModal('cvss')">
+      <div class="feat-icon" style="background:#10b98115;">📊</div>
+      <h3>CVSS v3.1 Reports</h3>
+      <p>Executive summaries, PoC details, and remediation steps. Export as PDF, JSON, or HTML.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureModal('history')">
+      <div class="feat-icon" style="background:#f59e0b15;">📅</div>
+      <h3>Scan Scheduling & History</h3>
+      <p>Schedule recurring scans and compare diffs between runs to track your security posture.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureModal('dashboard')">
+      <div class="feat-icon" style="background:#ef444415;">📈</div>
+      <h3>Live Dashboard</h3>
+      <p>Real-time scan progress, vulnerability trends, and metrics across all your targets.</p>
+      <div class="arrow">→</div>
+    </div>
+    <div class="feat-card" onclick="showFeatureModal('rbac')">
+      <div class="feat-icon" style="background:#00d4ff15;">⚙️</div>
+      <h3>RBAC & Safe Scanning</h3>
+      <p>Role-based access (Admin/Analyst/Viewer), passive and aggressive scan modes, rate limiting.</p>
+      <div class="arrow">→</div>
+    </div>
+  </div>
+
+  <div id="featureModal" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(10,14,26,0.8);backdrop-filter:blur(4px);z-index:1000;align-items:center;justify-content:center;">
+    <div style="background:var(--bg2);border:1px solid var(--border);border-radius:16px;max-width:600px;width:90%;max-height:80vh;overflow-y:auto;padding:2rem;position:relative;box-shadow:0 20px 60px rgba(0,212,255,0.1);">
+      <button onclick="closeFeatureModal()" style="position:absolute;top:1rem;right:1rem;background:none;border:none;color:var(--accent);font-size:24px;cursor:pointer;padding:0;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">✕</button>
+      <div id="featureContent"></div>
+    </div>
+  </div>
+
+  <div id="toast" style="position:fixed;bottom:24px;right:24px;background:#141c33;border:1px solid var(--accent);color:var(--text);padding:12px 20px;border-radius:10px;font-size:13px;z-index:999;display:none;max-width:300px;"></div>
+
+  <footer class="footer" style="background: linear-gradient(180deg, rgba(10,14,26,0) 0%, rgba(10,14,26,0.95) 50%, var(--bg) 100%); border-top: 1px solid var(--border); margin-top: 6rem;">
+    <div class="container-fluid px-4 py-5" style="max-width: 1400px; margin: 0 auto;">
+      <div class="row mb-5">
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Platform</h5>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 0.75rem;"><a href="pages/scanner.html" style="color: var(--muted); text-decoration: none;">🔍 Scanner</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/reports.html" style="color: var(--muted); text-decoration: none;">📊 Reports</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/dashboard.html" style="color: var(--muted); text-decoration: none;">📈 Dashboard</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/history.html" style="color: var(--muted); text-decoration: none;">📅 History</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/settings.html" style="color: var(--muted); text-decoration: none;">⚙️ Settings</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Products</h5>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 0.75rem;"><a href="pages/scanner.html" style="color: var(--muted); text-decoration: none;">Active Vulnerability Scanning</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/scanner.html" style="color: var(--muted); text-decoration: none;">Passive Fingerprinting</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/reports.html" style="color: var(--muted); text-decoration: none;">CVSS Scoring</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/settings.html" style="color: var(--muted); text-decoration: none;">RBAC & User Management</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Solutions</h5>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 0.75rem;"><a href="pages/login.html" style="color: var(--muted); text-decoration: none;">Enterprise</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/login.html" style="color: var(--muted); text-decoration: none;">Small Business</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/login.html" style="color: var(--muted); text-decoration: none;">Security Teams</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="pages/login.html" style="color: var(--muted); text-decoration: none;">Development Teams</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 col-sm-6 mb-4">
+          <h5 style="color: var(--accent); font-weight: 700; margin-bottom: 1.5rem; font-size: 0.95rem;">Resources</h5>
+          <ul style="list-style: none; padding: 0; margin: 0;">
+            <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📚 Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Documentation</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🔌 API Documentation coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">API Reference</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('🎓 Blog coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Blog</a></li>
+            <li style="margin-bottom: 0.75rem;"><a href="#" onclick="toast('📺 Webinars coming soon')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Webinars</a></li>
+          </ul>
+        </div>
+      </div>
+      <div style="border-top: 1px solid var(--border); padding-top: 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div style="color: var(--muted); font-size: 0.9rem;">© 2026 ZeroThreat®, Inc. All rights reserved.</div>
+        <div style="display: flex; gap: 2rem; flex-wrap: wrap; font-size: 0.9rem;">
+          <a href="#" onclick="toast('📋 Terms & Conditions')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Terms & Conditions</a>
+          <a href="#" onclick="toast('🔒 Privacy Policy')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Privacy Policy</a>
+          <a href="#" onclick="toast('🍪 Cookie Settings')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Cookies</a>
+          <a href="#" onclick="toast('⚖️ Security')" style="color: var(--muted); text-decoration: none; cursor: pointer;">Security</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+function showFeatureModal(feature) {
+  const featureContent = {
+    scan: {title: '🔍 Active Vulnerability Scanning', sections: [{heading: 'Comprehensive Detection', content: 'Our intelligent scanner detects and exploits vulnerabilities without causing damage.'}]},
+    fingerprint: {title: '🔬 Passive Fingerprinting', sections: [{heading: 'Technology Identification', content: 'Identify the complete tech stack without sending suspicious requests.'}]},
+    cvss: {title: '📊 CVSS v3.1 Reports', sections: [{heading: 'Professional Risk Assessment', content: 'Industry-standard scoring framework.'}]},
+    history: {title: '📅 Scan Scheduling & History', sections: [{heading: 'Automated Monitoring', content: 'Schedule and track security assessments.'}]},
+    dashboard: {title: '📈 Live Dashboard', sections: [{heading: 'Real-Time Metrics', content: 'Track security metrics at a glance.'}]},
+    rbac: {title: '⚙️ RBAC & Safe Scanning', sections: [{heading: 'Access Control', content: 'Enterprise-grade permission management.'}]}
+  };
+
+  const content = featureContent[feature];
+  const modal = document.getElementById('featureModal');
+  const contentDiv = document.getElementById('featureContent');
+
+  let html = `<h2 style="color:var(--accent);margin-bottom:1.5rem;">${content.title}</h2>`;
+  content.sections.forEach(section => {
+    html += `<h3 style="color:var(--accent);margin-top:1.5rem;margin-bottom:0.5rem;">${section.heading}</h3>`;
+    html += `<p style="color:var(--text);">${section.content}</p>`;
+  });
+
+  contentDiv.innerHTML = html;
+  modal.style.display = 'flex';
+}
+
+function closeFeatureModal() {
+  document.getElementById('featureModal').style.display = 'none';
+}
+
+function toast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.display = 'block';
+  setTimeout(() => { el.style.display = 'none'; }, 3000);
+}
+
+function updateNavUser(){
+  const user = localStorage.getItem('zerothreat_user');
+  if (user) {
+    const userData = JSON.parse(user);
+    const userDisplay = document.getElementById('nav-user');
+    if (userDisplay) {
+      userDisplay.innerHTML = `<img src="${userData.picture}" style="width:24px;height:24px;border-radius:50%;vertical-align:middle;margin-right:6px;"/>${userData.name}`;
+    }
+    const loginBtn = document.getElementById('login-btn');
+    if (loginBtn) {
+      loginBtn.textContent = 'Logout';
+      loginBtn.onclick = () => {
+        localStorage.removeItem('zerothreat_user');
+        location.href = 'pages/login.html';
+      };
+    }
+  }
+}
+
+updateNavUser();
+</script>
+</body>
+</html>
